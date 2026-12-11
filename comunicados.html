@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunicados informativos — Diego Antonio Ribas Advocacia</title>
+<meta name="description" content="Cadastro voluntário para receber comunicados informativos do escritório Diego Antonio Ribas Advocacia.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#18181B; --ink-2:#101012; --slate-600:#52525B; --slate-400:#A1A1AA;
+    --slate-200:#E4E4E7; --paper:#F5F4F2; --bronze:#8A5A2B; --bronze-soft:#C68C5E;
+    --serif:'Cinzel', Georgia, serif; --sans:'Inter', -apple-system, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--bronze);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:820px;margin:0 auto;padding:0 28px}
+  header{background:var(--ink-2);padding:22px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center}
+  .brand{font-family:var(--serif);font-size:19px;color:#fff;font-weight:500}
+  header .back{color:rgba(255,255,255,.7);font-size:14px}
+  header .back:hover{color:var(--bronze-soft);text-decoration:none}
+  .hero{background:var(--ink);color:#fff;padding:74px 0 56px}
+  .hero .eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze-soft);font-weight:600}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,42px);margin-top:14px;line-height:1.15}
+  .hero p{color:rgba(255,255,255,.6);font-size:14px;margin-top:14px}
+  main{padding:56px 0 80px}
+  main h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:38px 0 12px;color:var(--ink)}
+  main h2:first-child{margin-top:0}
+  main p{color:#3f3f46;font-size:16px;margin-bottom:14px}
+  main .intro{font-size:17px;color:var(--slate-600);border-left:3px solid var(--bronze);padding-left:18px;margin-bottom:30px;line-height:1.65}
+  main ul{margin:0 0 16px 22px}
+  main li{color:#3f3f46;font-size:16px;margin-bottom:7px}
+  .note{background:#fff;border:1px solid var(--slate-200);border-left:3px solid var(--bronze);border-radius:0 6px 6px 0;padding:16px 20px;font-size:14.5px;color:var(--slate-600);margin:24px 0}
+  .upd{font-size:13px;color:var(--slate-400);margin-top:6px}
+  footer{background:var(--ink-2);color:rgba(255,255,255,.55);padding:40px 0;font-size:13px}
+  footer a{color:var(--bronze-soft)}
+  form{background:#fff;border:1px solid var(--slate-200);border-radius:8px;padding:28px}
+  label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+  label:first-child{margin-top:0}
+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:11px 12px;border:1px solid #d4d4d8;border-radius:6px;font:inherit;font-size:15px;background:#fff}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:#3f3f46;margin-top:20px}
+  .chk input{margin-top:5px}
+  button{margin-top:22px;background:var(--bronze);color:#fff;border:0;border-radius:6px;padding:13px 26px;font:inherit;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  .msg{margin-top:18px;font-size:15px}
+  .ok{color:#166534}.err{color:#b91c1c}
+  .hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="index.html" class="brand">Diego Antonio Ribas</a>
+    <a href="index.html" class="back">← Voltar ao site</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Cadastro voluntário</span>
+    <h1>Comunicados informativos</h1>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <p class="intro">Publicamos periodicamente comunicados informativos sobre temas tributários, ambientais e imobiliários do Paraná. Preencha o formulário abaixo se quiser recebê-los. O cadastro é gratuito e pode ser cancelado a qualquer momento.</p>
+
+    <form id="f" novalidate>
+      <label for="nome">Nome completo ou razão social *</label>
+      <input type="text" id="nome" name="nome" required minlength="2" maxlength="255" autocomplete="name">
+
+      <label for="tipo">Pessoa *</label>
+      <select id="tipo" name="tipo" required>
+        <option value="pf">Física</option>
+        <option value="pj">Jurídica</option>
+      </select>
+
+      <label for="email">E-mail *</label>
+      <input type="email" id="email" name="email" required maxlength="255" autocomplete="email">
+
+      <label for="telefone">WhatsApp (opcional)</label>
+      <input type="tel" id="telefone" name="telefone" maxlength="30" autocomplete="tel">
+
+      <label for="canal">Quero receber por *</label>
+      <select id="canal" name="canal" required>
+        <option value="email">E-mail</option>
+        <option value="whatsapp">WhatsApp</option>
+        <option value="email_whatsapp">E-mail e WhatsApp</option>
+      </select>
+
+      <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label class="chk"><input type="checkbox" id="aceite" required>
+        <span>Autorizo o escritório Diego Antonio Ribas Advocacia a me enviar comunicados informativos pelo canal escolhido. Sei que posso cancelar a qualquer momento, e que meus dados serão tratados conforme a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+
+      <button type="submit" id="b">Quero receber</button>
+      <p class="msg" id="m" role="status"></p>
+    </form>
+
+    <div class="note">Para cancelar ou pedir a exclusão dos seus dados, escreva para <a href="mailto:contato@diegoribas.adv.br">contato@diegoribas.adv.br</a> com a palavra "EXCLUIR".</div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var API='https://api.diegoribas.adv.br/publico/intake';
+  var f=document.getElementById('f'),b=document.getElementById('b'),m=document.getElementById('m');
+  var origem=(new URLSearchParams(location.search).get('origem')||'site').replace(/[^a-z0-9_-]/gi,'').slice(0,40);
+  f.addEventListener('submit',function(e){
+    e.preventDefault();m.className='msg';m.textContent='';
+    if(f.site.value){return;}
+    if(!f.checkValidity()||!document.getElementById('aceite').checked){m.className='msg err';m.textContent='Preencha os campos obrigatórios e marque a autorização.';return;}
+    var canal=f.canal.value;
+    if(canal!=='email'&&!f.telefone.value.trim()){m.className='msg err';m.textContent='Informe o WhatsApp para receber por esse canal.';return;}
+    var agora=new Date().toISOString();
+    var body={tipo:f.tipo.value,nome:f.nome.value.trim(),email:f.email.value.trim(),
+      telefone:f.telefone.value.trim()||null,
+      motivo:'ADESÃO A COMUNICADOS INFORMATIVOS | aceita_comunicacao=sim | canal='+canal+' | consentimento_em='+agora+' | origem='+origem+' | página=www.diegoribas.adv.br/comunicados | texto do aceite: "Autorizo o escritório Diego Antonio Ribas Advocacia a me enviar comunicados informativos pelo canal escolhido."'};
+    b.disabled=true;
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){if(!r.ok)throw new Error(r.status);m.className='msg ok';m.textContent='Cadastro recebido. Obrigado!';f.reset();})
+      .catch(function(){m.className='msg err';m.textContent='Não foi possível enviar agora. Tente novamente ou escreva para contato@diegoribas.adv.br.';})
+      .then(function(){b.disabled=false;});
+  });
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    © <span id="ano"></span> D. Ribas Sociedade de Advocacia · OAB/PR 13.261 · <a href="index.html">diegoribas.adv.br</a>
+  </div>
+</footer>
+<script>document.getElementById('ano').textContent=new Date().getFullYear();</script>
+</body>
+</html>
