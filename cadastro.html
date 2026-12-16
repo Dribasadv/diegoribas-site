@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de cliente — Diego Antonio Ribas Advocacia</title>
+<meta name="description" content="Cadastro de novos clientes do escritório Diego Antonio Ribas Advocacia.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#18181B; --ink-2:#101012; --slate-600:#52525B; --slate-400:#A1A1AA;
+    --slate-200:#E4E4E7; --paper:#F5F4F2; --bronze:#8A5A2B; --bronze-soft:#C68C5E;
+    --serif:'Cinzel', Georgia, serif; --sans:'Inter', -apple-system, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--bronze);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:820px;margin:0 auto;padding:0 28px}
+  header{background:var(--ink-2);padding:22px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center}
+  .brand{font-family:var(--serif);font-size:19px;color:#fff;font-weight:500}
+  header .back{color:rgba(255,255,255,.7);font-size:14px}
+  header .back:hover{color:var(--bronze-soft);text-decoration:none}
+  .hero{background:var(--ink);color:#fff;padding:74px 0 56px}
+  .hero .eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze-soft);font-weight:600}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,42px);margin-top:14px;line-height:1.15}
+  .hero p{color:rgba(255,255,255,.6);font-size:14px;margin-top:14px}
+  main{padding:56px 0 80px}
+  main h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:38px 0 12px;color:var(--ink)}
+  main h2:first-child{margin-top:0}
+  main p{color:#3f3f46;font-size:16px;margin-bottom:14px}
+  main .intro{font-size:17px;color:var(--slate-600);border-left:3px solid var(--bronze);padding-left:18px;margin-bottom:30px;line-height:1.65}
+  main ul{margin:0 0 16px 22px}
+  main li{color:#3f3f46;font-size:16px;margin-bottom:7px}
+  .note{background:#fff;border:1px solid var(--slate-200);border-left:3px solid var(--bronze);border-radius:0 6px 6px 0;padding:16px 20px;font-size:14.5px;color:var(--slate-600);margin:24px 0}
+  .upd{font-size:13px;color:var(--slate-400);margin-top:6px}
+  footer{background:var(--ink-2);color:rgba(255,255,255,.55);padding:40px 0;font-size:13px}
+  footer a{color:var(--bronze-soft)}
+  form{background:#fff;border:1px solid var(--slate-200);border-radius:8px;padding:28px}
+  label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+  label:first-child{margin-top:0}
+  input[type=text],input[type=email],input[type=tel],select{width:100%;padding:11px 12px;border:1px solid #d4d4d8;border-radius:6px;font:inherit;font-size:15px;background:#fff}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:#3f3f46;margin-top:20px}
+  .chk input{margin-top:5px}
+  button{margin-top:22px;background:var(--bronze);color:#fff;border:0;border-radius:6px;padding:13px 26px;font:inherit;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  .msg{margin-top:18px;font-size:15px}
+  .ok{color:#166534}.err{color:#b91c1c}
+  .hp{position:absolute;left:-9999px}
+  textarea{width:100%;padding:11px 12px;border:1px solid #d4d4d8;border-radius:6px;font:inherit;font-size:15px;background:#fff;resize:vertical}
+  input[type=file]{font-size:14px;margin-top:4px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .row label{margin-top:16px}
+  form > .row:first-child label{margin-top:0}
+  @media(max-width:620px){.row{grid-template-columns:1fr}}
+  .hint{font-size:13px;color:var(--slate-400);margin-top:4px}
+  .chk b{color:var(--ink)}
+  .done{display:none;background:#fff;border:1px solid var(--slate-200);border-radius:8px;padding:28px}
+  .done h2{margin-top:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="index.html" class="brand">Diego Antonio Ribas</a>
+    <a href="index.html" class="back">← Voltar ao site</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Novos clientes</span>
+    <h1>Cadastro de cliente</h1>
+    <p>Preencha seus dados para iniciarmos o atendimento. Depois da conferência pelo escritório, você recebe por e-mail o link pessoal de acesso à Área do Cliente.</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <form id="f" novalidate>
+      <div class="row">
+        <div>
+          <label for="tipo">Pessoa *</label>
+          <select id="tipo" name="tipo" required>
+            <option value="pf">Física</option>
+            <option value="pj">Jurídica</option>
+          </select>
+        </div>
+        <div>
+          <label for="documento" id="ldoc">CPF *</label>
+          <input type="text" id="documento" name="documento" required maxlength="20" inputmode="numeric" autocomplete="off">
+        </div>
+      </div>
+
+      <label for="nome">Nome completo ou razão social *</label>
+      <input type="text" id="nome" name="nome" required minlength="2" maxlength="255" autocomplete="name">
+
+      <div class="row">
+        <div>
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" required maxlength="200" autocomplete="email">
+        </div>
+        <div>
+          <label for="telefone">Telefone / WhatsApp *</label>
+          <input type="tel" id="telefone" name="telefone" required maxlength="30" autocomplete="tel">
+        </div>
+      </div>
+
+      <label for="endereco">Endereço completo, com CEP</label>
+      <input type="text" id="endereco" name="endereco" maxlength="500" autocomplete="street-address">
+
+      <label for="motivo">Como podemos ajudar? *</label>
+      <textarea id="motivo" name="motivo" rows="4" required maxlength="1500" placeholder="Descreva brevemente o seu caso ou a sua necessidade."></textarea>
+
+      <label for="arquivos">Documentos pessoais (opcional)</label>
+      <input type="file" id="arquivos" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.doc,.docx">
+      <p class="hint">RG ou CNH e comprovante de residência, por exemplo. Até 20 MB por arquivo.</p>
+
+      <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label class="chk"><input type="checkbox" id="aceite_tratamento">
+        <span><b>Obrigatório.</b> Declaro que as informações são verdadeiras e autorizo D. Ribas Sociedade Individual de Advocacia (CNPJ 45.407.580/0001-74) a tratar os dados e documentos enviados para cadastro, análise e atendimento da minha demanda jurídica, sob sigilo profissional, nos termos da LGPD (Lei 13.709/2018) e da <a href="privacidade.html" target="_blank">Política de Privacidade</a>. Posso pedir acesso, correção ou eliminação dos meus dados pelo e-mail <a href="mailto:contato@diegoribas.adv.br">contato@diegoribas.adv.br</a>.</span></label>
+
+      <label class="chk"><input type="checkbox" id="aceita_comunicacao">
+        <span><b>Opcional.</b> Aceito receber comunicados informativos do escritório por e-mail ou WhatsApp. Posso cancelar a qualquer momento pelo link de descadastro ou pelo e-mail contato@diegoribas.adv.br.</span></label>
+
+      <button type="submit" id="b">Enviar cadastro</button>
+      <p class="msg" id="m" role="status"></p>
+    </form>
+
+    <div class="done" id="done">
+      <h2>Cadastro recebido</h2>
+      <p>Obrigado. O escritório vai conferir os seus dados e enviar ao seu e-mail o link pessoal de acesso à Área do Cliente.</p>
+      <p>Se precisar, fale conosco pelo e-mail <a href="mailto:contato@diegoribas.adv.br">contato@diegoribas.adv.br</a>.</p>
+    </div>
+
+    <div class="note">Já é cliente? <a href="https://app.diegoribas.adv.br/portal/entrar" target="_blank" rel="noopener">Receba um novo link de acesso à Área do Cliente</a>.</div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var API='https://api.diegoribas.adv.br/publico/intake';
+  var f=document.getElementById('f'),b=document.getElementById('b'),m=document.getElementById('m');
+  var origem=(new URLSearchParams(location.search).get('origem')||'site').replace(/[^a-z0-9_-]/gi,'').slice(0,40);
+  var tipo=document.getElementById('tipo'),ldoc=document.getElementById('ldoc');
+  tipo.addEventListener('change',function(){ldoc.textContent=(tipo.value==='pj'?'CNPJ':'CPF')+' *';});
+  function dig(s){return (s||'').replace(/\D/g,'');}
+  function cpfOk(c){if(c.length!==11||/^(\d)\1+$/.test(c))return false;for(var t=9;t<11;t++){var s=0;for(var i=0;i<t;i++)s+=+c[i]*(t+1-i);if(((s*10)%11)%10!==+c[t])return false;}return true;}
+  function cnpjOk(c){if(c.length!==14||/^(\d)\1+$/.test(c))return false;var p=[6,5,4,3,2,9,8,7,6,5,4,3,2];for(var t=12;t<14;t++){var s=0;for(var i=0;i<t;i++)s+=+c[i]*p[i+13-t];var d=s%11<2?0:11-s%11;if(d!==+c[t])return false;}return true;}
+  function erro(t){m.className='msg err';m.textContent=t;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();m.className='msg';m.textContent='';
+    if(f.site.value){return;}
+    if(!f.checkValidity()){erro('Preencha os campos obrigatórios (*).');return;}
+    var doc=dig(f.documento.value);
+    if(tipo.value==='pf'?!cpfOk(doc):!cnpjOk(doc)){erro((tipo.value==='pf'?'CPF':'CNPJ')+' inválido. Confira os números.');return;}
+    if(!document.getElementById('aceite_tratamento').checked){erro('Para enviar, marque a autorização de tratamento dos dados.');return;}
+    var arqs=document.getElementById('arquivos').files;
+    for(var i=0;i<arqs.length;i++){if(arqs[i].size>20*1024*1024){erro('O arquivo "'+arqs[i].name+'" passa de 20 MB.');return;}}
+    var body={tipo:tipo.value,nome:f.nome.value.trim(),documento:doc,email:f.email.value.trim(),
+      telefone:f.telefone.value.trim(),endereco:f.endereco.value.trim()||null,motivo:f.motivo.value.trim(),
+      aceite_tratamento:true,aceita_comunicacao:document.getElementById('aceita_comunicacao').checked,origem:origem};
+    b.disabled=true;m.textContent='Enviando seus dados…';
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){if(!r.ok)throw new Error('dados');return r.json();})
+      .then(function(pc){
+        var p=Promise.resolve();
+        Array.prototype.forEach.call(arqs,function(a,i){
+          p=p.then(function(){
+            m.textContent='Enviando documento '+(i+1)+' de '+arqs.length+'…';
+            var fd=new FormData();fd.append('arquivo',a);fd.append('tipo','outros');fd.append('descricao',a.name);
+            return fetch(API+'/'+encodeURIComponent(pc.id)+'/doc',{method:'POST',body:fd}).then(function(r){if(!r.ok)throw new Error('arquivo');});
+          });
+        });
+        return p;
+      })
+      .then(function(){f.style.display='none';document.getElementById('done').style.display='block';window.scrollTo(0,0);})
+      .catch(function(err){
+        if(err&&err.message==='arquivo'){
+          f.style.display='none';document.getElementById('done').style.display='block';window.scrollTo(0,0);
+          var w=document.createElement('p');w.className='msg err';
+          w.textContent='Atenção: um documento não pôde ser enviado. Envie-o depois pelo e-mail contato@diegoribas.adv.br.';
+          document.getElementById('done').appendChild(w);return;
+        }
+        erro('Não foi possível enviar agora. Tente novamente ou escreva para contato@diegoribas.adv.br.');
+        b.disabled=false;
+      });
+  });
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    © <span id="ano"></span> D. Ribas Sociedade Individual de Advocacia · <a href="index.html">diegoribas.adv.br</a> · <a href="privacidade.html">Privacidade</a>
+  </div>
+</footer>
+<script>document.getElementById('ano').textContent=new Date().getFullYear();</script>
+</body>
+</html>
