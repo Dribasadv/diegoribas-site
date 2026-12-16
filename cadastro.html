@@ -111,8 +111,41 @@
         </div>
       </div>
 
-      <label for="endereco">Endereço completo, com CEP</label>
-      <input type="text" id="endereco" name="endereco" maxlength="500" autocomplete="street-address">
+      <div class="row">
+        <div>
+          <label for="cep">CEP *</label>
+          <input type="text" id="cep" name="cep" required maxlength="9" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000">
+          <p class="hint" id="cepmsg">Digite o CEP: o endereço é preenchido automaticamente.</p>
+        </div>
+        <div></div>
+      </div>
+      <label for="logradouro">Rua / Avenida *</label>
+      <input type="text" id="logradouro" name="logradouro" required maxlength="200" autocomplete="address-line1">
+      <div class="row">
+        <div>
+          <label for="numero">Número *</label>
+          <input type="text" id="numero" name="numero" required maxlength="20" placeholder="ou S/N">
+        </div>
+        <div>
+          <label for="complemento">Complemento</label>
+          <input type="text" id="complemento" name="complemento" maxlength="100" placeholder="Apto, bloco, sala…" autocomplete="address-line2">
+        </div>
+      </div>
+      <label for="bairro">Bairro *</label>
+      <input type="text" id="bairro" name="bairro" required maxlength="100">
+      <div class="row">
+        <div>
+          <label for="cidade">Cidade *</label>
+          <input type="text" id="cidade" name="cidade" required maxlength="100" autocomplete="address-level2">
+        </div>
+        <div>
+          <label for="uf">UF *</label>
+          <select id="uf" name="uf" required>
+            <option value="">—</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </div>
+      </div>
 
       <label for="motivo">Como podemos ajudar? *</label>
       <textarea id="motivo" name="motivo" rows="4" required maxlength="1500" placeholder="Descreva brevemente o seu caso ou a sua necessidade."></textarea>
@@ -154,17 +187,40 @@
   function cpfOk(c){if(c.length!==11||/^(\d)\1+$/.test(c))return false;for(var t=9;t<11;t++){var s=0;for(var i=0;i<t;i++)s+=+c[i]*(t+1-i);if(((s*10)%11)%10!==+c[t])return false;}return true;}
   function cnpjOk(c){if(c.length!==14||/^(\d)\1+$/.test(c))return false;var p=[6,5,4,3,2,9,8,7,6,5,4,3,2];for(var t=12;t<14;t++){var s=0;for(var i=0;i<t;i++)s+=+c[i]*p[i+13-t];var d=s%11<2?0:11-s%11;if(d!==+c[t])return false;}return true;}
   function erro(t){m.className='msg err';m.textContent=t;}
+  // CEP: consulta ViaCEP e preenche o que vier; o que faltar fica para o cliente
+  var cep=document.getElementById('cep'),cepmsg=document.getElementById('cepmsg'),ultimoCep='';
+  function campo(id){return document.getElementById(id);}
+  cep.addEventListener('input',function(){
+    var d=dig(cep.value).slice(0,8);
+    cep.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d;
+    if(d.length!==8||d===ultimoCep)return;
+    ultimoCep=d;cepmsg.textContent='Consultando o CEP…';
+    fetch('https://viacep.com.br/ws/'+d+'/json/').then(function(r){return r.json();}).then(function(j){
+      if(j.erro){cepmsg.textContent='CEP não encontrado. Preencha o endereço manualmente.';return;}
+      [['logradouro',j.logradouro],['bairro',j.bairro],['cidade',j.localidade],['uf',j.uf]].forEach(function(p){if(p[1])campo(p[0]).value=p[1];});
+      if(j.complemento&&!campo('complemento').value)campo('complemento').value=j.complemento;
+      var falta=['logradouro','bairro','cidade','uf'].filter(function(k){return !campo(k).value;});
+      cepmsg.textContent=falta.length?'Endereço preenchido em parte. Complete os campos em branco.':'Endereço preenchido. Informe o número e, se houver, o complemento.';
+      campo(falta.length?falta[0]:'numero').focus();
+    }).catch(function(){cepmsg.textContent='Não foi possível consultar o CEP agora. Preencha o endereço manualmente.';});
+  });
+  function enderecoMontado(){
+    var v=function(k){return campo(k).value.trim();};
+    var linha=v('logradouro')+', '+v('numero')+(v('complemento')?', '+v('complemento'):'');
+    return linha+' - '+v('bairro')+' - '+v('cidade')+'/'+v('uf')+' - CEP '+cep.value;
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();m.className='msg';m.textContent='';
     if(f.site.value){return;}
     if(!f.checkValidity()){erro('Preencha os campos obrigatórios (*).');return;}
     var doc=dig(f.documento.value);
+    if(dig(cep.value).length!==8){erro('CEP inválido.');return;}
     if(tipo.value==='pf'?!cpfOk(doc):!cnpjOk(doc)){erro((tipo.value==='pf'?'CPF':'CNPJ')+' inválido. Confira os números.');return;}
     if(!document.getElementById('aceite_tratamento').checked){erro('Para enviar, marque a autorização de tratamento dos dados.');return;}
     var arqs=document.getElementById('arquivos').files;
     for(var i=0;i<arqs.length;i++){if(arqs[i].size>20*1024*1024){erro('O arquivo "'+arqs[i].name+'" passa de 20 MB.');return;}}
     var body={tipo:tipo.value,nome:f.nome.value.trim(),documento:doc,email:f.email.value.trim(),
-      telefone:f.telefone.value.trim(),endereco:f.endereco.value.trim()||null,motivo:f.motivo.value.trim(),
+      telefone:f.telefone.value.trim(),endereco:enderecoMontado(),motivo:f.motivo.value.trim(),
       aceite_tratamento:true,aceita_comunicacao:document.getElementById('aceita_comunicacao').checked,origem:origem};
     b.disabled=true;m.textContent='Enviando seus dados…';
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
