@@ -99,8 +99,30 @@
         </div>
       </div>
 
-      <label for="nome">Nome completo ou razão social *</label>
+      <p class="hint" id="cnpjmsg" style="display:none">Digite o CNPJ: razão social e endereço são preenchidos automaticamente.</p>
+
+      <label for="nome" id="lnome">Nome completo *</label>
       <input type="text" id="nome" name="nome" required minlength="2" maxlength="255" autocomplete="name">
+
+      <div id="blocopj" style="display:none">
+        <label for="fantasia">Nome fantasia</label>
+        <input type="text" id="fantasia" maxlength="150">
+        <h2 style="font-size:18px;margin:26px 0 4px">Representante legal</h2>
+        <p class="hint">Pessoa que assina pela empresa (sócio-administrador, diretor ou procurador).</p>
+        <label for="rep_nome">Nome completo *</label>
+        <input type="text" id="rep_nome" maxlength="150" autocomplete="name">
+        <div class="row">
+          <div>
+            <label for="rep_cpf">CPF *</label>
+            <input type="text" id="rep_cpf" maxlength="14" inputmode="numeric">
+          </div>
+          <div>
+            <label for="rep_cargo">Cargo / qualificação *</label>
+            <input type="text" id="rep_cargo" maxlength="80" placeholder="Ex.: sócio-administrador">
+          </div>
+        </div>
+        <p class="hint" style="margin-top:14px">O e-mail e o telefone abaixo são os de contato da empresa com o escritório.</p>
+      </div>
 
       <div class="row">
         <div>
@@ -152,9 +174,9 @@
       <label for="motivo">Como podemos ajudar? *</label>
       <textarea id="motivo" name="motivo" rows="4" required maxlength="1500" placeholder="Descreva brevemente o seu caso ou a sua necessidade."></textarea>
 
-      <label for="arquivos">Documentos pessoais (opcional)</label>
+      <label for="arquivos" id="larq">Documentos pessoais (opcional)</label>
       <input type="file" id="arquivos" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.doc,.docx">
-      <p class="hint">RG ou CNH e comprovante de residência, por exemplo. Até 20 MB por arquivo.</p>
+      <p class="hint" id="harq">RG ou CNH e comprovante de residência, por exemplo. Até 20 MB por arquivo.</p>
 
       <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -192,7 +214,34 @@
   var f=document.getElementById('f'),b=document.getElementById('b'),m=document.getElementById('m');
   var origem=(new URLSearchParams(location.search).get('origem')||'site').replace(/[^a-z0-9_-]/gi,'').slice(0,40);
   var tipo=document.getElementById('tipo'),ldoc=document.getElementById('ldoc');
-  tipo.addEventListener('change',function(){ldoc.textContent=(tipo.value==='pj'?'CNPJ':'CPF')+' *';});
+  function ajustaTipo(){
+    var pj=tipo.value==='pj';
+    ldoc.textContent=(pj?'CNPJ':'CPF')+' *';
+    document.getElementById('lnome').textContent=pj?'Razão social *':'Nome completo *';
+    document.getElementById('blocopj').style.display=pj?'block':'none';
+    document.getElementById('cnpjmsg').style.display=pj?'block':'none';
+    ['rep_nome','rep_cpf','rep_cargo'].forEach(function(k){document.getElementById(k).required=pj;});
+    document.getElementById('nome').autocomplete=pj?'organization':'name';
+    document.getElementById('larq').textContent=pj?'Documentos da empresa e do representante (opcional)':'Documentos pessoais (opcional)';
+    document.getElementById('harq').textContent=pj?'Contrato social ou última alteração, cartão CNPJ e RG/CNH do representante, por exemplo. Até 20 MB por arquivo.':'RG ou CNH e comprovante de residência, por exemplo. Até 20 MB por arquivo.';
+  }
+  tipo.addEventListener('change',ajustaTipo);ajustaTipo();
+  // CNPJ: consulta BrasilAPI (dados públicos da Receita) e preenche o que vier
+  var ultimoCnpj='';
+  document.getElementById('documento').addEventListener('input',function(){
+    if(tipo.value!=='pj')return;
+    var d=dig(this.value);if(d.length!==14||d===ultimoCnpj||!cnpjOk(d))return;
+    ultimoCnpj=d;var msg=document.getElementById('cnpjmsg');msg.textContent='Consultando o CNPJ…';
+    fetch('https://brasilapi.com.br/api/cnpj/v1/'+d).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+      var put=function(id,v){var e=document.getElementById(id);if(v&&!e.value)e.value=String(v).trim();};
+      put('nome',j.razao_social);put('fantasia',j.nome_fantasia);
+      if(j.cep){var c=dig(String(j.cep));if(c.length===8&&!campo('cep').value){campo('cep').value=c.slice(0,5)+'-'+c.slice(5);}}
+      put('logradouro',[j.descricao_tipo_de_logradouro,j.logradouro].filter(Boolean).join(' '));
+      put('numero',j.numero);put('complemento',j.complemento);put('bairro',j.bairro);put('cidade',j.municipio);
+      if(j.uf&&!campo('uf').value)campo('uf').value=j.uf;
+      msg.textContent='Dados da Receita preenchidos. Confira e complete o que faltar.';
+    }).catch(function(){msg.textContent='Não foi possível consultar o CNPJ agora. Preencha os dados manualmente.';});
+  });
   function dig(s){return (s||'').replace(/\D/g,'');}
   function cpfOk(c){if(c.length!==11||/^(\d)\1+$/.test(c))return false;for(var t=9;t<11;t++){var s=0;for(var i=0;i<t;i++)s+=+c[i]*(t+1-i);if(((s*10)%11)%10!==+c[t])return false;}return true;}
   function cnpjOk(c){if(c.length!==14||/^(\d)\1+$/.test(c))return false;var p=[6,5,4,3,2,9,8,7,6,5,4,3,2];for(var t=12;t<14;t++){var s=0;for(var i=0;i<t;i++)s+=+c[i]*p[i+13-t];var d=s%11<2?0:11-s%11;if(d!==+c[t])return false;}return true;}
@@ -214,6 +263,13 @@
       campo(falta.length?falta[0]:'numero').focus();
     }).catch(function(){cepmsg.textContent='Não foi possível consultar o CEP agora. Preencha o endereço manualmente.';});
   });
+  function montaMotivo(){
+    var t=f.motivo.value.trim();
+    if(tipo.value!=='pj')return t;
+    var v=function(k){return campo(k).value.trim();};
+    return t+'\n\n── Pessoa jurídica ──'+(v('fantasia')?'\nNome fantasia: '+v('fantasia'):'')+
+      '\nRepresentante legal: '+v('rep_nome')+' | CPF '+dig(v('rep_cpf'))+' | '+v('rep_cargo');
+  }
   function enderecoMontado(){
     var v=function(k){return campo(k).value.trim();};
     var linha=v('logradouro')+', '+v('numero')+(v('complemento')?', '+v('complemento'):'');
@@ -225,12 +281,13 @@
     if(!f.checkValidity()){erro('Preencha os campos obrigatórios (*).');return;}
     var doc=dig(f.documento.value);
     if(dig(cep.value).length!==8){erro('CEP inválido.');return;}
+    if(tipo.value==='pj'&&!cpfOk(dig(campo('rep_cpf').value))){erro('CPF do representante legal inválido.');return;}
     if(tipo.value==='pf'?!cpfOk(doc):!cnpjOk(doc)){erro((tipo.value==='pf'?'CPF':'CNPJ')+' inválido. Confira os números.');return;}
     if(!document.getElementById('aceite_tratamento').checked){erro('Para enviar, marque a autorização de tratamento dos dados.');return;}
     var arqs=document.getElementById('arquivos').files;
     for(var i=0;i<arqs.length;i++){if(arqs[i].size>20*1024*1024){erro('O arquivo "'+arqs[i].name+'" passa de 20 MB.');return;}}
     var body={tipo:tipo.value,nome:f.nome.value.trim(),documento:doc,email:f.email.value.trim(),
-      telefone:f.telefone.value.trim(),endereco:enderecoMontado(),motivo:f.motivo.value.trim(),
+      telefone:f.telefone.value.trim(),endereco:enderecoMontado(),motivo:montaMotivo(),
       aceite_tratamento:true,origem:origem,
       atendimento_email:campo('atendimento_email').checked,atendimento_whatsapp:campo('atendimento_whatsapp').checked,
       newsletter_email:campo('newsletter_email').checked,newsletter_whatsapp:campo('newsletter_whatsapp').checked};
