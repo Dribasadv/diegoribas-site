@@ -60,6 +60,8 @@
   @media(max-width:620px){.row{grid-template-columns:1fr}}
   .hint{font-size:13px;color:var(--slate-400);margin-top:4px}
   .chk b{color:var(--ink)}
+  .canais{display:flex;gap:22px;margin:8px 0 2px 2px}
+  .canais label{display:flex;gap:6px;align-items:center;font-weight:500;margin:0;font-size:14.5px}
   .done{display:none;background:#fff;border:1px solid var(--slate-200);border-radius:8px;padding:28px}
   .done h2{margin-top:0}
 </style>
@@ -159,8 +161,16 @@
       <label class="chk"><input type="checkbox" id="aceite_tratamento">
         <span><b>Obrigatório.</b> Declaro que as informações são verdadeiras e autorizo D. Ribas Sociedade Individual de Advocacia (CNPJ 45.407.580/0001-74) a tratar os dados e documentos enviados para cadastro, análise e atendimento da minha demanda jurídica, sob sigilo profissional, nos termos da LGPD (Lei 13.709/2018) e da <a href="privacidade.html" target="_blank">Política de Privacidade</a>. Posso pedir acesso, correção ou eliminação dos meus dados pelo e-mail <a href="mailto:contato@diegoribas.adv.br">contato@diegoribas.adv.br</a>.</span></label>
 
-      <label class="chk"><input type="checkbox" id="aceita_comunicacao">
-        <span><b>Opcional.</b> Aceito receber comunicados informativos do escritório por e-mail ou WhatsApp. Posso cancelar a qualquer momento pelo link de descadastro ou pelo e-mail contato@diegoribas.adv.br.</span></label>
+      <div class="chk" style="display:block">
+        <span><b>Opcional.</b> Autorizo receber comunicações sobre o meu atendimento (andamento do caso, prazos, audiências, envio de documentos e acesso à Área do Cliente) por:</span>
+        <span class="canais"><label><input type="checkbox" id="atendimento_email"> E-mail</label><label><input type="checkbox" id="atendimento_whatsapp"> WhatsApp</label></span>
+        <span class="hint" style="display:block">Posso alterar essa escolha a qualquer momento pelo e-mail contato@diegoribas.adv.br.</span>
+      </div>
+      <div class="chk" style="display:block">
+        <span><b>Opcional.</b> Aceito receber conteúdos informativos do escritório, sem relação com o meu caso (artigos, novidades legislativas e eventos), por:</span>
+        <span class="canais"><label><input type="checkbox" id="newsletter_email"> E-mail</label><label><input type="checkbox" id="newsletter_whatsapp"> WhatsApp</label></span>
+        <span class="hint" style="display:block">Posso cancelar a qualquer momento pelo link de descadastro ou pelo e-mail contato@diegoribas.adv.br.</span>
+      </div>
 
       <button type="submit" id="b">Enviar cadastro</button>
       <p class="msg" id="m" role="status"></p>
@@ -221,7 +231,9 @@
     for(var i=0;i<arqs.length;i++){if(arqs[i].size>20*1024*1024){erro('O arquivo "'+arqs[i].name+'" passa de 20 MB.');return;}}
     var body={tipo:tipo.value,nome:f.nome.value.trim(),documento:doc,email:f.email.value.trim(),
       telefone:f.telefone.value.trim(),endereco:enderecoMontado(),motivo:f.motivo.value.trim(),
-      aceite_tratamento:true,aceita_comunicacao:document.getElementById('aceita_comunicacao').checked,origem:origem};
+      aceite_tratamento:true,origem:origem,
+      atendimento_email:campo('atendimento_email').checked,atendimento_whatsapp:campo('atendimento_whatsapp').checked,
+      newsletter_email:campo('newsletter_email').checked,newsletter_whatsapp:campo('newsletter_whatsapp').checked};
     b.disabled=true;m.textContent='Enviando seus dados…';
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){if(!r.ok)throw new Error('dados');return r.json();})
