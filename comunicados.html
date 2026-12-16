@@ -98,8 +98,11 @@
 
       <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
+      <label class="chk"><input type="checkbox" id="aceite_tratamento" required>
+        <span><b>Obrigatório.</b> Declaro que as informações são verdadeiras e autorizo D. Ribas Sociedade Individual de Advocacia (CNPJ 45.407.580/0001-74) a tratar os dados e documentos enviados para cadastro, análise e atendimento da minha demanda jurídica, sob sigilo profissional, nos termos da LGPD (Lei 13.709/2018) e da <a href="privacidade.html" target="_blank">Política de Privacidade</a>. Posso pedir acesso, correção ou eliminação dos meus dados pelo e-mail <a href="mailto:contato@diegoribas.adv.br">contato@diegoribas.adv.br</a>.</span></label>
+
       <label class="chk"><input type="checkbox" id="aceite" required>
-        <span>Autorizo o escritório Diego Antonio Ribas Advocacia a me enviar comunicados informativos pelo canal escolhido. Sei que posso cancelar a qualquer momento, e que meus dados serão tratados conforme a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+        <span><b>Obrigatório para aderir.</b> Aceito receber comunicados informativos do escritório por e-mail ou WhatsApp. Posso cancelar a qualquer momento pelo link de descadastro ou pelo e-mail contato@diegoribas.adv.br.</span></label>
 
       <button type="submit" id="b">Quero receber</button>
       <p class="msg" id="m" role="status"></p>
@@ -117,13 +120,13 @@
   f.addEventListener('submit',function(e){
     e.preventDefault();m.className='msg';m.textContent='';
     if(f.site.value){return;}
-    if(!f.checkValidity()||!document.getElementById('aceite').checked){m.className='msg err';m.textContent='Preencha os campos obrigatórios e marque a autorização.';return;}
+    if(!f.checkValidity()||!document.getElementById('aceite').checked||!document.getElementById('aceite_tratamento').checked){m.className='msg err';m.textContent='Preencha os campos obrigatórios e marque as duas autorizações.';return;}
     var canal=f.canal.value;
     if(canal!=='email'&&!f.telefone.value.trim()){m.className='msg err';m.textContent='Informe o WhatsApp para receber por esse canal.';return;}
     var agora=new Date().toISOString();
     var body={aceite_tratamento:true,aceita_comunicacao:true,origem:origem,tipo:f.tipo.value,nome:f.nome.value.trim(),email:f.email.value.trim(),
       telefone:f.telefone.value.trim()||null,
-      motivo:'ADESÃO A COMUNICADOS INFORMATIVOS | aceita_comunicacao=sim | canal='+canal+' | consentimento_em='+agora+' | origem='+origem+' | página=www.diegoribas.adv.br/comunicados | texto do aceite: "Autorizo o escritório Diego Antonio Ribas Advocacia a me enviar comunicados informativos pelo canal escolhido."'};
+      motivo:'ADESÃO A COMUNICADOS INFORMATIVOS | aceita_comunicacao=sim | canal='+canal+' | consentimento_em='+agora+' | origem='+origem+' | página=www.diegoribas.adv.br/comunicados | texto do aceite: "Aceito receber comunicados informativos do escritório por e-mail ou WhatsApp. Posso cancelar a qualquer momento pelo link de descadastro ou pelo e-mail contato@diegoribas.adv.br."'};
     b.disabled=true;
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){if(!r.ok)throw new Error(r.status);m.className='msg ok';m.textContent='Cadastro recebido. Obrigado!';f.reset();})
