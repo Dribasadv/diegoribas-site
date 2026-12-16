@@ -121,7 +121,7 @@
     var canal=f.canal.value;
     if(canal!=='email'&&!f.telefone.value.trim()){m.className='msg err';m.textContent='Informe o WhatsApp para receber por esse canal.';return;}
     var agora=new Date().toISOString();
-    var body={tipo:f.tipo.value,nome:f.nome.value.trim(),email:f.email.value.trim(),
+    var body={aceite_tratamento:true,aceita_comunicacao:true,origem:origem,tipo:f.tipo.value,nome:f.nome.value.trim(),email:f.email.value.trim(),
       telefone:f.telefone.value.trim()||null,
       motivo:'ADESÃO A COMUNICADOS INFORMATIVOS | aceita_comunicacao=sim | canal='+canal+' | consentimento_em='+agora+' | origem='+origem+' | página=www.diegoribas.adv.br/comunicados | texto do aceite: "Autorizo o escritório Diego Antonio Ribas Advocacia a me enviar comunicados informativos pelo canal escolhido."'};
     b.disabled=true;
