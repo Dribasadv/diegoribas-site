@@ -89,20 +89,16 @@
       <label for="telefone">WhatsApp (opcional)</label>
       <input type="tel" id="telefone" name="telefone" maxlength="30" autocomplete="tel">
 
-      <label for="canal">Quero receber por *</label>
-      <select id="canal" name="canal" required>
-        <option value="email">E-mail</option>
-        <option value="whatsapp">WhatsApp</option>
-        <option value="email_whatsapp">E-mail e WhatsApp</option>
-      </select>
-
       <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <label class="chk"><input type="checkbox" id="aceite_tratamento" required>
         <span><b>Obrigatório.</b> Declaro que as informações são verdadeiras e autorizo D. Ribas Sociedade Individual de Advocacia (CNPJ 45.407.580/0001-74) a tratar os dados e documentos enviados para cadastro, análise e atendimento da minha demanda jurídica, sob sigilo profissional, nos termos da LGPD (Lei 13.709/2018) e da <a href="privacidade.html" target="_blank">Política de Privacidade</a>. Posso pedir acesso, correção ou eliminação dos meus dados pelo e-mail <a href="mailto:contato@diegoribas.adv.br">contato@diegoribas.adv.br</a>.</span></label>
 
-      <label class="chk"><input type="checkbox" id="aceite" required>
-        <span><b>Obrigatório para aderir.</b> Aceito receber comunicados informativos do escritório por e-mail ou WhatsApp. Posso cancelar a qualquer momento pelo link de descadastro ou pelo e-mail contato@diegoribas.adv.br.</span></label>
+      <div class="chk" style="display:block">
+        <span><b>Obrigatório para aderir (marque ao menos um).</b> Aceito receber conteúdos informativos do escritório, sem relação com o meu caso (artigos, novidades legislativas e eventos), por:</span>
+        <span style="display:flex;gap:18px;margin:8px 0 4px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="newsletter_email"> E-mail</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="newsletter_whatsapp"> WhatsApp</label></span>
+        <span style="display:block;font-size:.85em;opacity:.8">Posso cancelar a qualquer momento pelo link de descadastro ou pelo e-mail contato@diegoribas.adv.br.</span>
+      </div>
 
       <button type="submit" id="b">Quero receber</button>
       <p class="msg" id="m" role="status"></p>
@@ -120,13 +116,14 @@
   f.addEventListener('submit',function(e){
     e.preventDefault();m.className='msg';m.textContent='';
     if(f.site.value){return;}
-    if(!f.checkValidity()||!document.getElementById('aceite').checked||!document.getElementById('aceite_tratamento').checked){m.className='msg err';m.textContent='Preencha os campos obrigatórios e marque as duas autorizações.';return;}
-    var canal=f.canal.value;
-    if(canal!=='email'&&!f.telefone.value.trim()){m.className='msg err';m.textContent='Informe o WhatsApp para receber por esse canal.';return;}
-    var agora=new Date().toISOString();
-    var body={aceite_tratamento:true,aceita_comunicacao:true,origem:origem,tipo:f.tipo.value,nome:f.nome.value.trim(),email:f.email.value.trim(),
+    var ne=document.getElementById('newsletter_email').checked,nw=document.getElementById('newsletter_whatsapp').checked;
+    if(!f.checkValidity()||!document.getElementById('aceite_tratamento').checked){m.className='msg err';m.textContent='Preencha os campos obrigatórios e marque a autorização de tratamento dos dados.';return;}
+    if(!ne&&!nw){m.className='msg err';m.textContent='Marque por qual canal quer receber: e-mail, WhatsApp ou os dois.';return;}
+    if(nw&&!f.telefone.value.trim()){m.className='msg err';m.textContent='Informe o WhatsApp para receber por esse canal.';return;}
+    var body={aceite_tratamento:true,origem:origem,tipo:f.tipo.value,nome:f.nome.value.trim(),email:f.email.value.trim(),
       telefone:f.telefone.value.trim()||null,
-      motivo:'ADESÃO A COMUNICADOS INFORMATIVOS | aceita_comunicacao=sim | canal='+canal+' | consentimento_em='+agora+' | origem='+origem+' | página=www.diegoribas.adv.br/comunicados | texto do aceite: "Aceito receber comunicados informativos do escritório por e-mail ou WhatsApp. Posso cancelar a qualquer momento pelo link de descadastro ou pelo e-mail contato@diegoribas.adv.br."'};
+      atendimento_email:false,atendimento_whatsapp:false,newsletter_email:ne,newsletter_whatsapp:nw,
+      motivo:'ADESÃO A COMUNICADOS INFORMATIVOS (página www.diegoribas.adv.br/comunicados, origem='+origem+')'};
     b.disabled=true;
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){if(!r.ok)throw new Error(r.status);m.className='msg ok';m.textContent='Cadastro recebido. Obrigado!';f.reset();})
