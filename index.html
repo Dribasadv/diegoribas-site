@@ -160,6 +160,16 @@
   .portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,24,27,.05) 0%,transparent 35%,rgba(184,122,75,.20) 100%);pointer-events:none}
   .portrait:hover img{filter:grayscale(0%) contrast(1.02)}
   .creds{margin-top:56px;padding-top:34px;border-top:1px solid var(--slate-200);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px 40px}
+  .cv{margin-top:44px;border-top:1px solid var(--slate-200);padding-top:28px}
+  .cv summary{cursor:pointer;font-family:var(--serif);font-size:20px;color:var(--ink)}
+  .cv h4{margin:30px 0 12px;font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);font-weight:600}
+  .cv dl{display:grid;grid-template-columns:130px 1fr;gap:10px 24px;font-size:15px;line-height:1.6}
+  .cv dt{color:var(--slate-600)}
+  .cv dd{color:var(--slate-600)}
+  .cv dd b{color:var(--ink);font-weight:600}
+  .cv-links{margin-top:28px;font-size:15px}
+  .cv-links a{color:var(--bronze);text-decoration:underline}
+  @media(max-width:680px){.cv dl{grid-template-columns:1fr;gap:2px}.cv dd{margin-bottom:12px}}
   .cred{font-size:14px;color:var(--slate-600);line-height:1.5}
   .cred b{display:block;color:var(--ink);font-family:var(--serif);font-size:16px;font-weight:500;margin-bottom:4px}
 
@@ -395,6 +405,48 @@
       <div class="cred"><b>Especializações</b>Penal Econômico (PUC/PR) · Penal e Processo Penal · Inteligência Policial</div>
       <div class="cred"><b>Comissão de Prerrogativas</b>Membro · OAB/PR</div>
     </div>
+    <details class="cv reveal" id="curriculo" open>
+      <summary>Currículo</summary>
+      <div class="cv-body">
+        <h4>Atuação atual</h4>
+        <dl>
+          <dt>Desde 2022</dt><dd><b>D. Ribas Sociedade Individual de Advocacia</b> (OAB/PR 13.261), fundador e titular. Direito Penal, Penal Econômico, Ambiental, Compliance, Saúde e Sucessões. Curitiba/PR e Joinville/SC.</dd>
+          <dt>2013</dt><dd>Início do exercício autônomo da advocacia, em outubro.</dd>
+          <dt>Inscrições</dt><dd>OAB/PR 63.861, principal, desde 12/09/2012. OAB/SC 65.175, suplementar.</dd>
+        </dl>
+        <h4>Formação acadêmica</h4>
+        <dl>
+          <dt>2024 a 2026</dt><dd><b>Mestrado em Direito Empresarial e Cidadania</b>, linha de pesquisa em Penal Econômico, Unicuritiba. Dissertação: “A Responsabilidade Penal Econômico-Ambiental por Greenwashing na Indústria de Veículos Elétricos”. Orientadora: Profa. Dra. Viviane Coêlho de Séllos-Knoerr.</dd>
+          <dt>2022 a 2023</dt><dd><b>Especialização em Direito Penal Econômico e Processo Penal Econômico</b>, PUC/PR.</dd>
+          <dt>2020 a 2021</dt><dd><b>Especialização em Direito Penal e Processo Penal</b>, Faculdade UniBF, 500 horas. Trabalho final sobre a atribuição constitucional para apurar infrações penais.</dd>
+          <dt>2020 a 2021</dt><dd><b>Especialização em Inteligência Policial</b>, Faculdade UniBF, 420 horas. Trabalho final sobre infiltração policial como meio de obtenção de provas.</dd>
+          <dt>2008 a 2012</dt><dd><b>Graduação em Direito</b>, Faculdade de Direito de Curitiba, Centro Universitário Curitiba (Unicuritiba).</dd>
+        </dl>
+        <h4>Atividade institucional na OAB/PR</h4>
+        <dl>
+          <dt>Desde 2022</dt><dd>Membro da Comissão de Defesa das Prerrogativas Profissionais, com participação em diligências junto a delegacias.</dd>
+          <dt>2025</dt><dd>Membro da Comissão de Direito Ambiental.</dd>
+          <dt>2022</dt><dd>Integrante do grupo de trabalho sobre honorários da advocacia criminal, com estudo comparativo das tabelas das seccionais.</dd>
+        </dl>
+        <h4>Produção jurídica</h4>
+        <dl>
+          <dt>2026</dt><dd>Colaborador da obra coletiva “Ética, Cidadania e Acesso à Justiça: Homenagem ao Ministro Sérgio Luiz Kukina”, organizada por José Laurindo de Souza Netto, Editora Juruá.</dd>
+          <dt>Desde 2026</dt><dd>Autor de análises jurídicas publicadas na seção Insights do site diegoribas.adv.br, com mais de 70 artigos sobre Direito Penal, Penal Econômico, Ambiental, Compliance, Saúde e Sucessões.</dd>
+        </dl>
+        <h4>Cursos e congressos</h4>
+        <dl>
+          <dt>2026</dt><dd>XVI CONBRADEC e II CONSU, XII CONLUBRADEC Brasil-Angola e XIII CONLUBRADEC Brasil-Portugal, Jornada Internacional de Direito Empresarial e Cidadania, Unicuritiba. Participante.</dd>
+          <dt>2025</dt><dd>Seminário Internacional “Cidadania entre o Direito e o Não Direito”, Prof. Eligio Resta, Unicuritiba. Participante.</dd>
+          <dt>2024</dt><dd>Curso de Formação da Advocacia Dativa, sete módulos, Escola Superior de Advocacia da OAB/PR.</dd>
+        </dl>
+        <h4>Idiomas</h4>
+        <dl>
+          <dt>Inglês</dt><dd>Aprovado no exame de proficiência em leitura da UFSC, com nota 9,40 (2026).</dd>
+          <dt>Espanhol</dt><dd>Leitura e compreensão intermediárias.</dd>
+        </dl>
+        <p class="cv-links"><a href="https://lattes.cnpq.br/3978303911551535" target="_blank" rel="noopener">Currículo Lattes</a> · <a href="https://orcid.org/0009-0000-7555-6642" target="_blank" rel="noopener">ORCID 0009-0000-7555-6642</a></p>
+      </div>
+    </details>
   </div>
 </section>
 
